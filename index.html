@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wishlist bí mật 💚🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#d4e8c2;--bg2:#e8f3dc;--card:#fff0f5;--pink:#bd829a;--pink2:#dda0b7;
+  --ink:#88747d;--line:#f3d0df;--green:#8fb87a;--shadow:0 10px 30px rgba(110,150,90,.22);
+  --inbg:#ffffffcc;--chip:#fff;--btn-ink:#fff;--hfont:"Dancing Script",cursive;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --bg:#2b3d2c;--bg2:#34493a;--card:#3d2b35;--pink:#d9aabd;--pink2:#c98fa8;
+    --ink:#d2c3ca;--line:#6b3f53;--green:#a4cf8e;--shadow:0 10px 30px rgba(0,0,0,.35);
+    --inbg:#0003;--chip:transparent;--btn-ink:#3d1d2c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2b3d2c;--bg2:#34493a;--card:#3d2b35;--pink:#d9aabd;--pink2:#c98fa8;
+  --ink:#d2c3ca;--line:#6b3f53;--green:#a4cf8e;--shadow:0 10px 30px rgba(0,0,0,.35);
+  --inbg:#0003;--chip:transparent;--btn-ink:#3d1d2c;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;font-family:Quicksand,system-ui,-apple-system,sans-serif;
+  color:var(--ink);background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 12%,var(--bg2) 0,transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%237fae6b' stroke-width='1.6' opacity='.4'%3E%3Cpath d='M36 37c-8-9-16-8-16-2s8 8 16 2zM36 37c8-9 16-8 16-2s-8 8-16 2zM36 37l-5 10M36 37l5 10'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed;overflow-x:hidden;
+}
+#bgimg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;opacity:.4;pointer-events:none}
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+h1,h2{font-family:var(--hfont);color:var(--pink);margin:.2em 0;text-align:center;font-weight:600}
+h1{font-size:clamp(2.1rem,8vw,3.2rem)}
+h2{font-size:1.85rem}
+.wrap{max-width:720px;margin:0 auto;padding:64px 16px 64px;position:relative;z-index:2}
+.card{
+  background:var(--card);border-radius:26px;padding:22px 20px;margin:18px 0;
+  box-shadow:var(--shadow);border:2px dashed var(--line);transition:transform .2s ease;
+}
+.card:hover{transform:translateY(-2px)}
+label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.94rem;margin:12px 0 6px;color:var(--pink);line-height:1.35}
+label.center-lbl{justify-content:center;text-align:center;flex-wrap:wrap}
+input,textarea,select{
+  width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--line);
+  background:var(--inbg);color:var(--ink);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+input:focus,textarea:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(221,160,183,.25)}
+input[type=color]{padding:2px;height:42px}
+::placeholder{color:var(--ink);opacity:.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer}
+.btn{
+  background:var(--pink2);color:var(--btn-ink);border:0;border-radius:999px;
+  padding:12px 28px;font-weight:700;box-shadow:0 5px 0 #0002;transition:transform .12s,filter .15s;margin:4px;
+}
+.btn:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px)}
+.btn:active{transform:translateY(3px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.soft{background:transparent;color:var(--pink);border:2px solid var(--pink2);box-shadow:none}
+.center{text-align:center}
+.sub{text-align:center;margin:0 0 10px;font-weight:600}
+.hearts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;padding:6px 0}
+.hearts button{background:none;border:0;font-size:1.85rem;padding:2px;filter:grayscale(1) opacity(.35);transition:.15s}
+.hearts button.on{filter:none;transform:scale(1.12)}
+.lv{font-size:.9rem;font-weight:700;margin-left:6px;color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.chip{
+  background:var(--chip);border:2px solid var(--line);color:var(--pink);
+  border-radius:999px;padding:7px 14px;font-weight:700;font-size:.86rem;transition:.15s;
+}
+.chip:hover{background:var(--line);transform:scale(1.04)}
+.item{display:flex;gap:12px;align-items:flex-start;border-top:2px dotted var(--line);padding:12px 0}
+.item:first-child{border-top:0}
+.num{
+  background:var(--pink2);color:var(--btn-ink);border-radius:50%;
+  width:30px;height:30px;flex:none;display:grid;place-items:center;font-weight:700;
+}
+.item b{font-size:1.05rem;color:var(--pink)}
+.item small{display:block;line-height:1.5}
+.x{margin-left:auto;background:none;border:0;font-size:1.15rem;padding:4px}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--pink2));transition:width .4s}
+.msg{min-height:1.4em;text-align:center;font-weight:700;margin-top:8px}
+.note{font-size:.82rem;text-align:center;opacity:.88;margin:4px 0}
+.hide{display:none!important}
+.tb{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:10;
+  border:0;background:var(--card);color:var(--ink);border-radius:50%;
+  width:42px;height:42px;font-size:1.15rem;box-shadow:0 4px 12px #0003;
+}
+#theme{right:12px}#gear{left:12px}
+
+/* Sticker cute inline SVG */
+.stk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;flex:none;background:#fff;border-radius:12px;
+  border:2px solid var(--line);box-shadow:0 3px 8px rgba(189,130,154,.2);
+  animation:stkBounce 2.6s ease-in-out infinite;
+}
+.stk svg{width:30px;height:30px;display:block}
+.stk.d1{animation-delay:0s}
+.stk.d2{animation-delay:.35s}
+.stk.d3{animation-delay:.7s}
+.stk.d4{animation-delay:1.05s}
+.stk.sm{width:32px;height:32px;border-radius:10px}
+.stk.sm svg{width:26px;height:26px}
+.h-stk{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}
+@keyframes stkBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+
+/* Polaroid garland */
+.garland{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 14px;margin:6px 0 14px}
+.pol{
+  position:relative;width:104px;background:#fff;padding:6px 6px 8px;
+  border-radius:4px;transform:rotate(var(--r));box-shadow:0 6px 16px rgba(0,0,0,.2);
+}
+.pol::before{
+  content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;
+  margin-left:-23px;background:#f7c6d9bb;transform:rotate(-3deg);border-radius:2px;
+}
+.pi{height:98px;background:linear-gradient(135deg,#ffd6e6,#d4e8c2);display:grid;place-items:center;font-size:2rem;overflow:hidden}
+.pi img{width:100%;height:100%;object-fit:cover}
+.pd{
+  font-family:Caveat,cursive;font-weight:700;font-size:1.25rem;
+  color:#2f66d0;text-align:center;min-height:1.5rem;line-height:1.5rem;margin-top:3px;
+}
+
+/* Captcha */
+.capbox{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;align-items:center}
+.capbox button{
+  font-size:1.5rem;border-radius:16px;border:2px solid var(--line);
+  background:var(--chip);padding:6px 12px;min-width:54px;transition:.15s;
+}
+.capbox button:hover{transform:scale(1.06)}
+.capbox button.sel{border-color:var(--pink);background:var(--line)}
+.capbox input{max-width:160px;text-align:center}
+.sw{width:54px;height:44px}
+#code{
+  display:inline-flex;gap:4px;padding:8px 14px;border-radius:14px;
+  background:repeating-linear-gradient(115deg,#fff 0 8px,#f6e3ec 8px 10px);
+  font:700 1.7rem Quicksand,sans-serif;letter-spacing:2px;user-select:none;
+}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* Floating icons & Kisses */
+.fl{position:fixed;pointer-events:none;font-size:1.6rem;animation:up 2.6s ease-out forwards;z-index:100}
+@keyframes up{
+  0%{transform:translateY(0) scale(.8) rotate(-8deg);opacity:0}
+  15%{opacity:1}
+  100%{transform:translateY(-72vh) scale(1.25) rotate(22deg);opacity:0}
+}
+.kiss{
+  position:fixed;pointer-events:none;font-size:2.1rem;z-index:101;
+  animation:kissFloat 2.4s cubic-bezier(.22,.9,.32,1) forwards;
+  filter:drop-shadow(0 4px 8px rgba(221,160,183,.45));
+}
+@keyframes kissFloat{
+  0%{transform:translate(-50%,0) scale(.4) rotate(-14deg);opacity:0}
+  18%{transform:translate(-50%,-18px) scale(1.2) rotate(8deg);opacity:1}
+  55%{transform:translate(calc(-50% + var(--dx, 24px)),-140px) scale(1.05) rotate(-10deg);opacity:.95}
+  100%{transform:translate(calc(-50% + var(--dx2, -16px)),-280px) scale(1.35) rotate(14deg);opacity:0}
+}
+
+/* Mouse trail sparkles */
+.trail{
+  position:fixed;pointer-events:none;z-index:98;font-size:1.05rem;line-height:1;
+  animation:trailFade .9s ease-out forwards;user-select:none;
+}
+@keyframes trailFade{
+  0%{transform:translate(-50%,-50%) scale(.7) rotate(0deg);opacity:.95}
+  100%{transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,-26px))) scale(.25) rotate(40deg);opacity:0}
+}
+
+/* Owner PIN Modal */
+.modal{
+  position:fixed;inset:0;z-index:120;background:rgba(43,61,44,.45);
+  backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal .card{width:100%;max-width:360px;margin:0}
+
+details{margin-top:8px}
+summary{font-weight:700;color:var(--pink);cursor:pointer;padding:6px 0}
+</style>
+</head>
+<body>
+<canvas id="fxCanvas"></canvas>
+<div id="bgimg"></div>
+<button class="tb" id="theme" title="Sáng / tối">🌙</button>
+<button class="tb" id="gear" title="Cài đặt (chủ trang)">⚙️</button>
+
+<!-- Hộp thoại xác minh mã PIN chủ trang -->
+<div class="modal hide" id="pinModal">
+  <div class="card" id="pinCard">
+    <div class="h-stk">
+      <span class="stk sm d1" data-stk="kittyHands" aria-hidden="true"></span>
+      <h2>Xác minh chủ trang 🔐</h2>
+    </div>
+    <p class="note">Nhập mã PIN chủ trang để mở cài đặt nha 💚<br>(Mặc định: 101026)</p>
+    <input id="pinInput" type="password" inputmode="numeric" placeholder="Nhập mã PIN…" autocomplete="off" style="text-align:center;letter-spacing:4px;font-weight:700">
+    <div class="center" style="margin-top:12px">
+      <button class="btn" id="pinOk">Mở cài đặt 🔓</button>
+      <button class="btn soft" id="pinCancel">Đóng</button>
+    </div>
+    <div class="msg" id="pinMsg"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="garland"></div>
+
+  <!-- CỔNG BÍ MẬT: Tách thành 3 thẻ card riêng biệt -->
+  <section id="gate">
+    <h1 id="gT">Cốc cốc mở cửa cho Anh đê 🫪</h1>
+    <p class="sub" id="gS">Chỉ có bảo bối thối thối của mìn mới vào được đây nè 💚</p>
+
+    <!-- Thẻ 1: Câu hỏi kỷ niệm -->
+    <div class="card" id="gcard1">
+      <p class="note">Trả lời BẤT KỲ 1 câu hỏi kỷ niệm ngẫu nhiên nha 💚</p>
+      <label class="center-lbl">
+        <span class="stk d1" data-stk="puppyHeart" aria-hidden="true"></span>
+        <span id="memoryQ">Câu hỏi kỷ niệm</span>
+      </label>
+      <input id="memoryAnswer" placeholder="Câu trả lời của cậu…" autocomplete="off">
+    </div>
+
+    <!-- Thẻ 2: Câu hỏi Captcha vui -->
+    <div class="card" id="gcard2">
+      <label class="center-lbl">
+        <span class="stk d2" data-stk="mochiSmile" aria-hidden="true"></span>
+        <span id="capq"></span>
+      </label>
+      <div class="capbox" id="cap"></div>
+    </div>
+
+    <!-- Thẻ 3: Mã xác nhận ngẫu nhiên + nút Mở cửa -->
+    <div class="card" id="gcard3">
+      <label class="center-lbl">
+        <span class="stk d3" data-stk="kittyHands" aria-hidden="true"></span>
+        <span>Gõ mã bên dưới (không phân biệt hoa thường)</span>
+      </label>
+      <div class="capbox">
+        <div id="code"></div>
+        <button type="button" id="recode" title="Đổi mã">🔄</button>
+      </div>
+      <div class="capbox">
+        <input id="g_code" placeholder="mã ở trên" autocomplete="off" maxlength="5">
+      </div>
+      <div class="center" style="margin-top:10px">
+        <button class="btn" id="enter">Mở cửa 🔓</button>
+      </div>
+      <div class="msg" id="gmsg"></div>
+    </div>
+  </section>
+
+  <!-- TRANG WISHLIST: Tách thành các thẻ card rõ ràng -->
+  <section id="app" class="hide">
+    <h1 id="aT">Wishlist của bé iu cụa mìn 🎁</h1>
+    <p class="sub" id="aS"></p>
+
+    <!-- Thẻ tiến độ -->
+    <div class="card">
+      <div class="h-stk">
+        <span class="stk sm d1" data-stk="confetti" aria-hidden="true"></span>
+        <b id="cnt">0 / 5 món</b>
+      </div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="note">Danh sách được lưu an toàn ngay trên trình duyệt 💾</div>
+    </div>
+
+    <!-- Thẻ thông tin món quà -->
+    <div class="card">
+      <div class="h-stk">
+        <span class="stk d2" data-stk="catLove" aria-hidden="true"></span>
+        <h2>Thêm một món ✨</h2>
+      </div>
+      <label>
+        <span class="stk sm d1" data-stk="puppyHeart" aria-hidden="true"></span>
+        <span>Tên món *</span>
+      </label>
+      <input id="f_name" placeholder="vd: chuột không dây">
+      <div class="row">
+        <div>
+          <label>
+            <span class="stk sm d2" data-stk="mochiSmile" aria-hidden="true"></span>
+            <span>Size</span>
+          </label>
+          <input id="f_size" placeholder="vd: M, 42, nhỏ gọn…">
+        </div>
+        <div>
+          <label>
+            <span class="stk sm d3" data-stk="kittyHands" aria-hidden="true"></span>
+            <span>Màu</span>
+          </label>
+          <input id="f_color" placeholder="vd: đen, xám…">
+        </div>
+      </div>
+    </div>
+
+    <!-- Thẻ chi tiết & Mức độ mong muốn -->
+    <div class="card">
+      <label>
+        <span class="stk sm d2" data-stk="puppyThrow" aria-hidden="true"></span>
+        <span>Ghi chú thêm</span>
+      </label>
+      <textarea id="f_note" rows="2" placeholder="Hãng nào, tính năng gì, tránh loại nào…"></textarea>
+
+      <label>
+        <span class="stk sm d3" data-stk="confetti" aria-hidden="true"></span>
+        <span>Cách mua (nếu có)</span>
+      </label>
+      <textarea id="f_how" rows="2" placeholder="vd: hay sale vào 11/11, nên canh voucher, mua shop chính hãng…"></textarea>
+
+      <label class="center-lbl" style="margin-top:16px">
+        <span class="stk sm d4" data-stk="catLove" aria-hidden="true"></span>
+        <span>Mức độ mong muốn</span>
+      </label>
+      <div class="hearts" id="hearts"></div>
+
+      <div class="center" style="margin-top:14px">
+        <button class="btn" id="add">Thêm vào wishlist 💌</button>
+      </div>
+      <div class="msg" id="fmsg"></div>
+    </div>
+
+    <!-- Thẻ gợi ý nhanh -->
+    <div class="card">
+      <label class="center-lbl">
+        <span class="stk sm d1" data-stk="mochiSmile" aria-hidden="true"></span>
+        <span>Chưa biết điền gì? Bấm thử gợi ý nè 👇</span>
+      </label>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <!-- Thẻ danh sách đã thêm + Gửi / Sao chép -->
+    <div class="card">
+      <div class="h-stk">
+        <span class="stk d3" data-stk="puppyThrow" aria-hidden="true"></span>
+        <h2>Danh sách của cậu 🧸</h2>
+      </div>
+      <div id="list"></div>
+      <div class="center" style="margin-top:18px;border-top:2px dotted var(--line);padding-top:16px">
+        <button class="btn" id="send" disabled>Gửi cho tớ 💚</button>
+        <button class="btn soft" id="copy">Sao chép danh sách</button>
+        <div class="msg" id="smsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cài đặt cho chủ trang -->
+  <section id="cfg" class="hide">
+    <div class="card">
+      <div class="h-stk">
+        <span class="stk sm d1" data-stk="kittyHands" aria-hidden="true"></span>
+        <h2>Cài đặt cho chủ trang ⚙️</h2>
+      </div>
+      <details open><summary>Đáp án xác thực &amp; Mã PIN chủ trang</summary>
+        <label>Mã PIN chủ trang (dùng để mở cài đặt)</label><input id="c_pin" type="text" placeholder="vd: 101026">
+        <label>Ngày kỷ niệm</label><input id="c_date">
+        <label>Địa điểm</label><input id="c_place">
+        <div class="row">
+          <div><label>Áo của tớ</label><input id="c_her"></div>
+          <div><label>Áo của bạn ấy</label><input id="c_him"></div>
+        </div>
+        <label>Tóc (thả / buộc)</label><input id="c_hair">
+      </details>
+      <details><summary>Chữ nghĩa, màu chữ và kiểu chữ</summary>
+        <label>Tiêu đề cổng</label><input id="c_gT">
+        <label>Dòng phụ ở cổng</label><input id="c_gS">
+        <label>Tiêu đề trang wishlist</label><input id="c_aT">
+        <label>Dòng phụ ở trang wishlist</label><textarea id="c_aS" rows="2"></textarea>
+        <label>Lời nhắn sau khi gửi</label><input id="c_done">
+        <label>Kiểu chữ tiêu đề</label>
+        <select id="c_font">
+          <option value='"Dancing Script",cursive'>Dancing Script (mềm mại)</option>
+          <option value='Pacifico,cursive'>Pacifico (tròn tròn)</option>
+          <option value='Caveat,cursive'>Caveat (viết tay)</option>
+        </select>
+        <div class="row">
+          <div><label>Màu tiêu đề (sáng)</label><input type="color" id="c_pink"></div>
+          <div><label>Màu chữ thường (sáng)</label><input type="color" id="c_ink"></div>
+        </div>
+        <div class="row">
+          <div><label>Màu tiêu đề (tối)</label><input type="color" id="c_pinkDark"></div>
+          <div><label>Màu chữ thường (tối)</label><input type="color" id="c_inkDark"></div>
+        </div>
+        <label><input type="checkbox" id="c_reset" style="width:auto"> Quay về màu mặc định</label>
+      </details>
+      <details><summary>Ảnh nền &amp; khung polaroid</summary>
+        <label>Ảnh nền (tùy chọn)</label><input type="file" id="c_bg" accept="image/*">
+        <p class="note">Ảnh được tự động nén gọn và lưu trên trình duyệt hiện tại.</p>
+        <label><input type="checkbox" id="c_bgx" style="width:auto"> Bỏ ảnh nền</label>
+        <div id="c_frames"></div>
+      </details>
+      <div class="center" style="margin-top:14px">
+        <button class="btn" id="c_save">Lưu 💾</button>
+        <button class="btn soft" id="c_close">Đóng</button>
+      </div>
+      <div class="msg" id="c_msg"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+
+/* ---- Bộ Sticker Cute Inline SVG ---- */
+const STICKERS={
+  confetti:`<svg viewBox="0 0 64 64" fill="none">
+    <path d="M12 52L26 20l18 18L12 52z" fill="#f7b2cd" stroke="#6b4e5a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 39l11 11M22 29l15 15" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M38 14c4 0 5 6 10 5M46 28c4-3 8 2 10-2" stroke="#8fb87a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="46" cy="14" r="3" fill="#ffd966"/><circle cx="52" cy="40" r="3" fill="#f49ac1"/><circle cx="32" cy="10" r="2.5" fill="#9bd1f5"/>
+    <path d="M22 12l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z" fill="#ffe17d"/>
+  </svg>`,
+  puppyHeart:`<svg viewBox="0 0 64 64" fill="none">
+    <path d="M18 18c-3-6 2-10 6-6" stroke="#d9534f" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M46 18c3-6-2-10-6-6" stroke="#d9534f" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="14" cy="10" r="4" fill="#f06292"/><circle cx="50" cy="10" r="4" fill="#f06292"/>
+    <ellipse cx="32" cy="36" rx="18" ry="17" fill="#fff3d6" stroke="#6b5b4e" stroke-width="2.5"/>
+    <ellipse cx="15" cy="30" rx="5" ry="9" transform="rotate(20 15 30)" fill="#f5e2b8" stroke="#6b5b4e" stroke-width="2.3"/>
+    <ellipse cx="49" cy="30" rx="5" ry="9" transform="rotate(-20 49 30)" fill="#f5e2b8" stroke="#6b5b4e" stroke-width="2.3"/>
+    <circle cx="25" cy="34" r="2.8" fill="#3a2f29"/><circle cx="39" cy="34" r="2.8" fill="#3a2f29"/>
+    <ellipse cx="32" cy="40" rx="3.2" ry="2.2" fill="#3a2f29"/>
+    <path d="M29 44c1.5 2 4.5 2 6 0" stroke="#3a2f29" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="20" cy="40" rx="3" ry="1.8" fill="#f7b2cd" opacity=".8"/><ellipse cx="44" cy="40" rx="3" ry="1.8" fill="#f7b2cd" opacity=".8"/>
+  </svg>`,
+  puppyThrow:`<svg viewBox="0 0 64 64" fill="none">
+    <ellipse cx="32" cy="37" rx="17" ry="16" fill="#fff5d9" stroke="#6b5b4e" stroke-width="2.5"/>
+    <circle cx="18" cy="24" r="6" fill="#f5e2b8" stroke="#6b5b4e" stroke-width="2.2"/>
+    <circle cx="46" cy="24" r="6" fill="#f5e2b8" stroke="#6b5b4e" stroke-width="2.2"/>
+    <circle cx="26" cy="35" r="2.5" fill="#3a2f29"/><circle cx="38" cy="35" r="2.5" fill="#3a2f29"/>
+    <ellipse cx="32" cy="41" rx="2.8" ry="2" fill="#3a2f29"/>
+    <path d="M32 43c0 2 3 3 4 1" stroke="#d9534f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M12 40c-4-4-8 1-4 5l4 4 4-4c4-4 0-9-4-5z" fill="#e86b7a" stroke="#6b4e5a" stroke-width="1.8"/>
+    <path d="M52 36c-4-4-8 1-4 5l4 4 4-4c4-4 0-9-4-5z" fill="#e86b7a" stroke="#6b4e5a" stroke-width="1.8"/>
+  </svg>`,
+  mochiSmile:`<svg viewBox="0 0 64 64" fill="none">
+    <path d="M14 48c-2-18 5-32 18-32s20 14 18 32" fill="#fff" stroke="#4a4045" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="20" cy="36" rx="4.5" ry="2.6" fill="#ffb6c9"/>
+    <ellipse cx="44" cy="36" rx="4.5" ry="2.6" fill="#ffb6c9"/>
+    <circle cx="25" cy="32" r="2.6" fill="#332c30"/><circle cx="39" cy="32" r="2.6" fill="#332c30"/>
+    <path d="M27 37c2.5 5 7.5 5 10 0z" fill="#e56b84" stroke="#332c30" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`,
+  kittyHands:`<svg viewBox="0 0 64 64" fill="none">
+    <path d="M16 48V24l6-10 8 8h4l8-8 6 10v24c0 4-32 4-32 0z" fill="#fff" stroke="#5a5557" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="21" cy="36" rx="4" ry="2.5" fill="#f9d2b5"/>
+    <ellipse cx="43" cy="36" rx="4" ry="2.5" fill="#f9d2b5"/>
+    <circle cx="26" cy="32" r="2.3" fill="#3a3537"/><circle cx="38" cy="32" r="2.3" fill="#3a3537"/>
+    <path d="M10 32c0-6 5-10 7-4M54 32c0-6-5-10-7-4" stroke="#5a5557" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`,
+  catLove:`<svg viewBox="0 0 64 64" fill="none">
+    <path d="M12 46c-2-12 2-26 12-26l4-6 6 6h2l6-6 4 6c10 0 12 14 10 26z" fill="#fff" stroke="#52464b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M14 26c4-6 10-6 12 0" fill="#d9a079"/>
+    <circle cx="22" cy="32" r="2.2" fill="#3a2f29"/><circle cx="34" cy="32" r="2.2" fill="#3a2f29"/>
+    <path d="M26 36c1 2 3 2 4 0" stroke="#3a2f29" stroke-width="2" stroke-linecap="round"/>
+    <path d="M44 26c-5-6-13 1-6 9l6 6 6-6c7-8-1-15-6-9z" fill="#ff9eb8" stroke="#52464b" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>`
+};
+document.querySelectorAll("[data-stk]").forEach(el=>{
+  const key=el.getAttribute("data-stk");
+  if(STICKERS[key]) el.innerHTML=STICKERS[key];
+});
+
+/* ---- Hiệu ứng di chuột để lại vệt lấp lánh ---- */
+const TRAIL_ICONS=["✨","💗","🍃","🌸","💚","⭐"];
+let lastTrail=0;
+window.addEventListener("pointermove",e=>{
+  const now=performance.now();
+  if(now-lastTrail<55) return;
+  lastTrail=now;
+  const s=document.createElement("span");
+  s.className="trail";
+  s.textContent=TRAIL_ICONS[Math.floor(Math.random()*TRAIL_ICONS.length)];
+  s.style.left=e.clientX+"px";
+  s.style.top=e.clientY+"px";
+  s.style.setProperty("--tx",(Math.random()*32-16)+"px");
+  s.style.setProperty("--ty",(-18-Math.random()*28)+"px");
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),920);
+},{passive:true});
+
+/* ---- Hiệu ứng Pháo hoa pastel (Canvas) + Nụ hôn gió ---- */
+const canvas=$("#fxCanvas"),ctx=canvas.getContext("2d");
+let particles=[],animating=false;
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+function launchFireworks(x,y){
+  const colors=["#ff9eb8","#ffd6e6","#8fb87a","#b7e09f","#ffe17d","#ffffff","#c98fa8"];
+  const bursts=[
+    {x:x,y:y,n:42},
+    {x:Math.max(60,x-140),y:Math.max(80,y-70),n:26},
+    {x:Math.min(window.innerWidth-60,x+140),y:Math.max(80,y-60),n:26}
+  ];
+  bursts.forEach(b=>{
+    for(let i=0;i<b.n;i++){
+      const ang=(Math.PI*2*i)/b.n+(Math.random()-.5)*.25;
+      const spd=2.2+Math.random()*4.8;
+      particles.push({
+        x:b.x,y:b.y,
+        vx:Math.cos(ang)*spd,
+        vy:Math.sin(ang)*spd-1.2,
+        size:4+Math.random()*4.5,
+        color:colors[Math.floor(Math.random()*colors.length)],
+        life:1,
+        decay:0.014+Math.random()*0.012,
+        shape:Math.random()>.45?"circle":"rect",
+        rot:Math.random()*Math.PI*2,
+        vr:(Math.random()-.5)*.2
+      });
+    }
+  });
+  if(!animating){animating=true;requestAnimationFrame(tickFx)}
+}
+function tickFx(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.085;p.vx*=0.985;p.life-=p.decay;p.rot+=p.vr;
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,p.life);
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle=p.color;
+    if(p.shape==="circle"){ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);ctx.fill()}
+    else{ctx.fillRect(-p.size,-p.size/2,p.size*2,p.size)}
+    ctx.restore();
+  }
+  if(particles.length){requestAnimationFrame(tickFx)}
+  else{animating=false;ctx.clearRect(0,0,canvas.width,canvas.height)}
+}
+function launchKisses(x,y){
+  const syms=["😘","💋","💗","😘","💖"];
+  for(let i=0;i<6;i++){
+    const k=document.createElement("div");
+    k.className="kiss";
+    k.textContent=syms[i%syms.length];
+    const ox=(Math.random()-0.5)*140;
+    k.style.left=(x+ox)+"px";
+    k.style.top=(y+(Math.random()-0.5)*30)+"px";
+    k.style.setProperty("--dx",(Math.random()*70-35)+"px");
+    k.style.setProperty("--dx2",(Math.random()*90-45)+"px");
+    k.style.animationDelay=(i*0.09)+"s";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),2800);
+  }
+}
+
+/* ---- Dữ liệu mặc định & localStorage an toàn ---- */
+const DEF={
+  date:"10/10/2026",
+  place:"hồ Giảng Võ",
+  her:"xám",
+  him:"xanh",
+  hair:"thả",
+  ownerPin:"101026",
+  bg:"",
+  font:'"Dancing Script",cursive',
+  cPink:"",cInk:"",cPinkDark:"",cInkDark:"",
+  frames:[{img:"",date:"10.10.2026"},{img:"",date:""},{img:"",date:""},{img:"",date:""}],
+  t:{
+    gT:"Cốc cốc mở cửa cho Anh đê 🫪",
+    gS:"Chỉ có bảo bối thối thối của mìn mới vào được đây nè 💚",
+    aT:"Wishlist của bé iu cụa mìn 🎁",
+    aS:"Điền ít nhất 5 món nho nhỏ cậu thích nha. Tớ sẽ bốc ngẫu nhiên một món làm quà bất ngờ 🤫💚",
+    done:"Đã gửi! Cảm ơn cậu nhiều lắm, chờ bất ngờ nha 🎁💚"
+  }
+};
+let cfg=JSON.parse(JSON.stringify(DEF));
+let items=[];
+let level=3;
+let ownerUnlocked=false;
+
+function loadLocal(key,fallback){
+  try{
+    const raw=localStorage.getItem(key);
+    return raw?JSON.parse(raw):fallback;
+  }catch(e){return fallback}
+}
+function saveLocal(key,val){
+  try{localStorage.setItem(key,JSON.stringify(val));return true}
+  catch(e){return false}
+}
+items=loadLocal("wishlist-items",[]);
+
+const LV=["","Cũng được","Thích","Khá thích","Rất thích","Mê lắm!!"];
+const SUG=[
+  ["🖱️","Chuột không dây"],["🔌","Hub USB-C"],["🧵","Dây cáp gọn"],
+  ["🎧","Tai nghe"],["🖼️","Tấm lót chuột"],["🥤","Bình giữ nhiệt"],
+  ["👛","Ví nhỏ"],["🔑","Móc khóa"],["🔋","Sạc dự phòng"],
+  ["🧦","Vớ xịn"],["🧴","Nước hoa mini"],["💡","Đèn bàn mini"],
+  ["📓","Sổ tay"],["📱","Giá đỡ điện thoại"],["🧢","Nón"]
+];
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const same=(a,b)=>{a=norm(a);b=norm(b);return !!a&&!!b&&(a===b||(a.length>=3&&b.includes(a))||(b.length>=3&&a.includes(b)))};
+const dateOk=(a,b)=>{
+  const p=s=>{const n=(s.match(/\d+/g)||[]).map(Number);if(n.length<2)return null;let y=n[2]||0;if(y&&y<100)y+=2000;return[n[0],n[1],y]};
+  const x=p(a),y=p(b);
+  return !!x&&!!y&&x[0]===y[0]&&x[1]===y[1]&&(!x[2]||!y[2]||x[2]===y[2]);
+};
+function h(tag,a,...k){
+  const e=document.createElement(tag);
+  for(const n in a||{}) n==="class"?e.className=a[n]:e[n]=a[n];
+  k.forEach(c=>e.append(c));
+  return e;
+}
+function float(sym){
+  for(let i=0;i<14;i++){
+    const f=h("div",{class:"fl",textContent:sym[i%sym.length]});
+    f.style.left=Math.random()*95+"vw";
+    f.style.bottom="-30px";
+    f.style.animationDelay=Math.random()*.8+"s";
+    document.body.append(f);
+    setTimeout(()=>f.remove(),3500);
+  }
+}
+const rnd=n=>Math.floor(Math.random()*n);
+
+/* ---- Sáng / Tối ---- */
+const R=document.documentElement;
+const eff=()=>R.dataset.theme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+function applyColors(){
+  const l=eff()==="light";
+  ["pink","ink"].forEach(k=>{
+    const suffix=l?"":"Dark";
+    const v=cfg["c"+k[0].toUpperCase()+k.slice(1)+suffix];
+    v?R.style.setProperty("--"+k,v):R.style.removeProperty("--"+k);
+  });
+  $("#theme").textContent=l?"🌙":"☀️";
+}
+try{const st=localStorage.getItem("wl-theme");if(st)R.dataset.theme=st}catch(e){}
+$("#theme").onclick=()=>{
+  const n=eff()==="light"?"dark":"light";
+  R.dataset.theme=n;
+  try{localStorage.setItem("wl-theme",n)}catch(e){}
+  applyColors();
+};
+
+/* ---- Áp dụng cấu hình ---- */
+function mergeCfg(d){
+  if(!d||typeof d!=="object")return;
+  cfg={
+    ...DEF,...d,
+    t:{...DEF.t,...(d.t||{})},
+    frames:DEF.frames.map((f,i)=>({...f,...((d.frames||[])[i]||{})}))
+  };
+}
+function applyCfg(){
+  const t=cfg.t;
+  $("#gT").textContent=t.gT;$("#gS").textContent=t.gS;
+  $("#aT").textContent=t.aT;$("#aS").textContent=t.aS;
+  R.style.setProperty("--hfont",cfg.font||DEF.font);
+  $("#bgimg").style.backgroundImage=cfg.bg?`url("${cfg.bg}")`:"none";
+  document.querySelectorAll(".garland").forEach(g=>{
+    g.innerHTML="";
+    cfg.frames.forEach((f,i)=>{
+      const p=h("div",{class:"pol"});
+      p.style.setProperty("--r",[-4,3,-2,5][i%4]+"deg");
+      const im=h("div",{class:"pi"});
+      if(f.img) im.append(h("img",{src:f.img,alt:"Ảnh kỷ niệm"}));
+      else im.textContent=["💚","🎀","🌸","🧸"][i%4];
+      p.append(im,h("div",{class:"pd",textContent:f.date||""}));
+      g.append(p);
+    });
+  });
+  applyColors();
+}
+function compressImage(file,maxSide=1200){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        const scale=Math.min(1,maxSide/Math.max(im.width,im.height));
+        const c=document.createElement("canvas");
+        c.width=Math.round(im.width*scale);
+        c.height=Math.round(im.height*scale);
+        c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+        resolve(c.toDataURL("image/jpeg",.75));
+      };
+      im.onerror=reject;
+      im.src=r.result;
+    };
+    r.onerror=reject;
+    r.readAsDataURL(file);
+  });
+}
+mergeCfg(loadLocal("wishlist-config",null));
+applyCfg();
+
+/* ---- Câu hỏi kỷ niệm ngẫu nhiên ---- */
+const memoryQuestions=[
+  {key:"date",label:"Ngày kỷ niệm của tụi mình là ngày nào?",placeholder:"vd: 10/10/2026"},
+  {key:"place",label:"Địa điểm đặc biệt của tụi mình là ở đâu?",placeholder:"Tên địa điểm…"},
+  {key:"her",label:"Hôm đó tớ mặc áo màu gì?",placeholder:"Màu áo…"},
+  {key:"him",label:"Hôm đó cậu mặc áo màu gì?",placeholder:"Màu áo…"},
+  {key:"hair",label:"Tóc của tớ hôm đó như thế nào?",placeholder:"Thả hay buộc…"}
+];
+let activeMemory=null;
+function newMemoryQuestion(){
+  activeMemory=memoryQuestions[rnd(memoryQuestions.length)];
+  $("#memoryQ").textContent=activeMemory.label;
+  $("#memoryAnswer").value="";
+  $("#memoryAnswer").placeholder=activeMemory.placeholder;
+}
+newMemoryQuestion();
+
+/* ---- Captcha ngẫu nhiên + Mã xác nhận 5 ký tự ---- */
+let cq={},picked="",code="";
+function choice(q,opts,ans){
+  $("#capq").textContent=q;
+  const b=$("#cap");b.innerHTML="";
+  cq={pick:true,ans};
+  opts.forEach(o=>{
+    const x=h("button",{type:"button",textContent:o.t||""});
+    if(o.c){x.className="sw";x.style.background=o.c}
+    x.onclick=()=>{
+      picked=o.v;
+      [...b.children].forEach(c=>c.classList.toggle("sel",c===x));
+    };
+    b.append(x);
+  });
+}
+function typed(q,show,ans){
+  $("#capq").textContent=q;
+  const b=$("#cap");b.innerHTML="";
+  if(show) b.append(h("div",{textContent:show,style:"font-size:1.5rem;letter-spacing:3px"}));
+  b.append(h("input",{id:"cans",placeholder:"câu trả lời",inputMode:"numeric",autocomplete:"off"}));
+  cq={pick:false,ans:String(ans)};
+}
+function newCap(){
+  picked="";
+  const t=rnd(4);
+  if(t===0){
+    const E=["🍓","🐰","💗","🎀","🧸","🌸"];
+    const e=E[rnd(6)];
+    choice("Bấm vào "+e+" để chứng minh bạn không phải robot",[...E].sort(()=>Math.random()-.5).map(x=>({t:x,v:x})),e);
+  }else if(t===1){
+    const a=2+rnd(8),b=2+rnd(8);
+    typed("Tính giúp tớ: "+a+" + "+b+" = ?","",a+b);
+  }else if(t===2){
+    const P=["💗","🍓","🐰","🎀"];
+    const n=2+rnd(5);
+    let arr=Array(n).fill("💗");
+    while(arr.length<9) arr.push(P[1+rnd(3)]);
+    arr.sort(()=>Math.random()-.5);
+    typed("Có bao nhiêu trái tim 💗 ở dưới?",arr.join(" "),n);
+  }else{
+    const C=[
+      {c:"#8fd07a",v:"xanh lá",n:"xanh lá"},
+      {c:"#f49ac1",v:"hồng",n:"hồng"},
+      {c:"#6aa5f0",v:"xanh lam",n:"xanh lam"},
+      {c:"#ffd76b",v:"vàng",n:"vàng"}
+    ];
+    const a=C[rnd(4)];
+    choice("Bấm vào ô màu "+a.n,[...C].sort(()=>Math.random()-.5),a.v);
+  }
+  const S="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const cb=$("#code");code="";cb.innerHTML="";
+  const cols=["#cf6e98","#6fa35b","#5b84d6"];
+  for(let i=0;i<5;i++){
+    const c=S[rnd(S.length)];code+=c;
+    const s=h("span",{textContent:c});
+    s.style.cssText=`color:${cols[i%3]};transform:rotate(${rnd(30)-15}deg) translateY(${rnd(8)-4}px);display:inline-block`;
+    cb.append(s);
+  }
+  $("#g_code").value="";
+}
+newCap();
+$("#recode").onclick=newCap;
+
+$("#enter").onclick=()=>{
+  const m=$("#gmsg");
+  const bad=(t,cid)=>{
+    m.textContent=t;
+    const c=$(cid||"#gcard3");
+    c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+    newCap();newMemoryQuestion();
+  };
+  const given=cq.pick?picked:($("#cans")||{value:""}).value.trim();
+  if(!given||given!==cq.ans) return bad("Câu hỏi captcha chưa đúng nè 🐰","#gcard2");
+  if($("#g_code").value.trim().toUpperCase()!==code) return bad("Mã captcha chưa đúng, thử mã mới nha 🔄","#gcard3");
+  const answer=$("#memoryAnswer").value.trim();
+  const expected=cfg[activeMemory.key];
+  const ok=activeMemory.key==="date"?dateOk(answer,expected):same(answer,expected);
+  if(!ok) return bad("Chưa đúng câu hỏi kỷ niệm rồi, thử câu khác nha 🥺","#gcard1");
+  $("#gate").classList.add("hide");
+  $("#app").classList.remove("hide");
+  float(["💚","🎀","🌸"]);
+  render();
+};
+
+/* ---- Form thêm món ---- */
+function drawHearts(){
+  const hb=$("#hearts");hb.innerHTML="";
+  for(let i=1;i<=5;i++){
+    const b=h("button",{type:"button",textContent:"💗",className:i<=level?"on":""});
+    b.onclick=()=>{level=i;drawHearts()};
+    hb.append(b);
+  }
+  hb.append(h("span",{class:"lv",textContent:LV[level]}));
+}
+drawHearts();
+
+SUG.forEach(([e,n])=>{
+  const b=h("button",{class:"chip",type:"button",textContent:e+" "+n});
+  b.onclick=()=>{
+    $("#f_name").value=n;
+    $("#f_name").focus();
+    $("#fmsg").textContent="Điền thêm size, màu, cách mua rồi bấm thêm nha 💕";
+  };
+  $("#chips").append(b);
+});
+
+$("#add").onclick=(ev)=>{
+  const name=$("#f_name").value.trim();
+  if(!name){$("#fmsg").textContent="Nhớ điền tên món nha 🥺";return}
+  const it={
+    id:"w"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    name,
+    size:$("#f_size").value.trim(),
+    color:$("#f_color").value.trim(),
+    note:$("#f_note").value.trim(),
+    how:$("#f_how").value.trim(),
+    level,
+    ts:Date.now()
+  };
+  const rect=ev.currentTarget.getBoundingClientRect();
+  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+
+  items.push(it);
+  saveLocal("wishlist-items",items);
+  ["name","size","color","note","how"].forEach(k=>$("#f_"+k).value="");
+  level=3;drawHearts();
+  $("#fmsg").textContent="Đã thêm “"+name+"” 💚🎉😘";
+
+  launchFireworks(cx,cy);
+  launchKisses(cx,cy);
+  render();
+};
+
+function render(){
+  const L=$("#list");L.innerHTML="";
+  const s=[...items].sort((a,b)=>a.ts-b.ts);
+  if(!s.length) L.append(h("p",{class:"center note",textContent:"Chưa có món nào hết, thêm đi nè~"}));
+  s.forEach((it,i)=>{
+    const meta=[it.size&&"📏 size "+it.size,it.color&&"🎨 "+it.color].filter(Boolean).join("  ·  ");
+    const body=h("div",{},h("b",{textContent:it.name}),h("small",{textContent:"💗".repeat(it.level||1)+" "+LV[it.level||1]}));
+    if(meta) body.append(h("small",{textContent:meta}));
+    if(it.how) body.append(h("small",{textContent:"🛒 Cách mua: "+it.how}));
+    if(it.note) body.append(h("small",{textContent:"📝 "+it.note}));
+    const x=h("button",{class:"x",textContent:"🗑️",title:"Xóa"});
+    x.onclick=()=>{
+      items=items.filter(z=>z.id!==it.id);
+      saveLocal("wishlist-items",items);
+      render();
+    };
+    L.append(h("div",{class:"item"},h("div",{class:"num",textContent:i+1}),body,x));
+  });
+  const n=s.length;
+  $("#cnt").textContent=n+" / 5 món"+(n>=5?" 🎉":"");
+  $("#prog").style.width=Math.min(100,n/5*100)+"%";
+  $("#send").disabled=n<5;
+}
+
+$("#send").onclick=(ev)=>{
+  const btn=ev.currentTarget;
+  const rect=btn.getBoundingClientRect();
+  const sorted=[...items].sort((a,b)=>a.ts-b.ts);
+  const text=sorted.map((it,i)=>
+    `${i+1}. ${it.name} (${LV[it.level||1]})`+
+    [it.size&&" | size: "+it.size,it.color&&" | màu: "+it.color,
+     it.how&&" | cách mua: "+it.how,it.note&&" | ghi chú: "+it.note].filter(Boolean).join("")
+  ).join("\n");
+  btn.disabled=true;
+  $("#smsg").textContent="Đang gửi…";
+  try{
+    const r=await fetch("https://formspree.io/f/abcd1234",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:"Wishlist mới từ bé iu 💚",wishlist:text})
+    });
+    if(!r.ok) throw new Error();
+  $("#smsg").textContent=cfg.t.done;
+  launchFireworks(rect.left+rect.width/2,rect.top);
+  launchKisses(rect.left+rect.width/2,rect.top);
+  float(["🎁","💗","🎀","✨"]);
+};
+
+$("#copy").onclick=()=>{
+  const t=[...items].sort((a,b)=>a.ts-b.ts).map((it,i)=>
+    `${i+1}. ${it.name} (${"💗".repeat(it.level||1)})`+
+    [it.size&&" | size: "+it.size,it.color&&" | màu: "+it.color,it.how&&" | cách mua: "+it.how,it.note&&" | ghi chú: "+it.note].filter(Boolean).join("")
+  ).join("\n")||"(chưa có món nào)";
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    $("#smsg").textContent="Đã sao chép! Dán gửi cho tớ nha 📋";
+  }catch(e){
+    $("#smsg").textContent="Không sao chép được, cậu chụp màn hình giúp tớ nha 📸";
+  }
+};
+
+/* ---- Cài đặt chủ trang (có xác minh mã PIN) ---- */
+const fr=$("#c_frames");
+for(let i=0;i<4;i++){
+  fr.append(h("div",{class:"row"},
+    h("div",{},h("label",{textContent:"Khung "+(i+1)+": ảnh"}),h("input",{type:"file",id:"c_fi"+i,accept:"image/*"})),
+    h("div",{},h("label",{textContent:"Ngày viết tay"}),h("input",{id:"c_fd"+i,placeholder:"vd: 10.10.2026"}))
+  ));
+}
+function openSettings(){
+  ["date","place","her","him","hair"].forEach(k=>$("#c_"+k).value=cfg[k]);
+  $("#c_pin").value=cfg.ownerPin||DEF.ownerPin;
+  ["gT","gS","aT","aS","done"].forEach(k=>$("#c_"+k).value=cfg.t[k]);
+  $("#c_font").value=cfg.font;
+  $("#c_pink").value=cfg.cPink||"#bd829a";
+  $("#c_ink").value=cfg.cInk||"#88747d";
+  $("#c_pinkDark").value=cfg.cPinkDark||"#d9aabd";
+  $("#c_inkDark").value=cfg.cInkDark||"#d2c3ca";
+  $("#c_reset").checked=false;
+  cfg.frames.forEach((f,i)=>$("#c_fd"+i).value=f.date||"");
+  $("#cfg").classList.remove("hide");
+  $("#cfg").scrollIntoView({behavior:"smooth"});
+}
+$("#gear").onclick=()=>{
+  if(ownerUnlocked){openSettings();return}
+  $("#pinInput").value="";$("#pinMsg").textContent="";
+  $("#pinModal").classList.remove("hide");
+  setTimeout(()=>$("#pinInput").focus(),60);
+};
+$("#pinCancel").onclick=()=>$("#pinModal").classList.add("hide");
+$("#pinOk").onclick=()=>{
+  const entered=$("#pinInput").value.trim();
+  const real=String(cfg.ownerPin||DEF.ownerPin).trim();
+  if(entered!==real){
+    $("#pinMsg").textContent="Sai mã PIN rồi nè, chỉ chủ trang mới vào được nha 🥺";
+    const c=$("#pinCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+    return;
+  }
+  ownerUnlocked=true;
+  $("#pinModal").classList.add("hide");
+  openSettings();
+};
+$("#pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pinOk").click()});
+$("#c_close").onclick=()=>$("#cfg").classList.add("hide");
+$("#c_save").onclick=async()=>{
+  const m=$("#c_msg"),n=JSON.parse(JSON.stringify(cfg));
+  ["date","place","her","him","hair"].forEach(k=>n[k]=$("#c_"+k).value.trim()||DEF[k]);
+  n.ownerPin=$("#c_pin").value.trim()||DEF.ownerPin;
+  ["gT","gS","aT","aS","done"].forEach(k=>n.t[k]=$("#c_"+k).value.trim()||DEF.t[k]);
+  n.font=$("#c_font").value;
+  if($("#c_reset").checked){n.cPink="";n.cInk="";n.cPinkDark="";n.cInkDark=""}
+  else{n.cPink=$("#c_pink").value;n.cInk=$("#c_ink").value;n.cPinkDark=$("#c_pinkDark").value;n.cInkDark=$("#c_inkDark").value}
+  try{
+    m.textContent="Đang lưu…";
+    const bgFile=$("#c_bg").files[0];
+    if(bgFile) n.bg=await compressImage(bgFile,1200);
+    if($("#c_bgx").checked) n.bg="";
+    for(let i=0;i<4;i++){
+      const f=$("#c_fi"+i).files[0];
+      if(f) n.frames[i].img=await compressImage(f,600);
+      n.frames[i].date=$("#c_fd"+i).value.trim();
+    }
+    if(!saveLocal("wishlist-config",n)) throw new Error("Ảnh hơi lớn, hãy chọn ảnh nhẹ hơn (dưới 1 MB mỗi ảnh).");
+    cfg=n;applyCfg();
+    m.textContent="Đã lưu cài đặt thành công 💚";
+    ["c_bg","c_fi0","c_fi1","c_fi2","c_fi3"].forEach(i=>$("#"+i).value="");
+  }catch(e){
+    m.textContent="Lưu chưa được: "+(e&&e.message||"lỗi");
+  }
+};
+</script>
+</body>
+</html>
