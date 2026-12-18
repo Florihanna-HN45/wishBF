@@ -875,28 +875,49 @@ function render(){
   $("#send").disabled=n<5;
 }
 
-$("#send").onclick=(ev)=>{
-  const btn=ev.currentTarget;
-  const rect=btn.getBoundingClientRect();
-  const sorted=[...items].sort((a,b)=>a.ts-b.ts);
-  const text=sorted.map((it,i)=>
-    `${i+1}. ${it.name} (${LV[it.level||1]})`+
-    [it.size&&" | size: "+it.size,it.color&&" | màu: "+it.color,
-     it.how&&" | cách mua: "+it.how,it.note&&" | ghi chú: "+it.note].filter(Boolean).join("")
-  ).join("\n");
-  btn.disabled=true;
-  $("#smsg").textContent="Đang gửi…";
-  try{
-    const r=await fetch("https://formspree.io/f/abcd1234",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({_subject:"Wishlist mới từ bé iu 💚",wishlist:text})
+$("#send").onclick = async (ev) => {
+  const btn = ev.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const sorted = [...items].sort((a, b) => a.ts - b.ts);
+  const text = sorted
+    .map(
+      (it, i) =>
+        `${i + 1}. ${it.name} (${LV[it.level || 1]})` +
+        [
+          it.size && " | size: " + it.size,
+          it.color && " | màu: " + it.color,
+          it.how && " | cách mua: " + it.how,
+          it.note && " | ghi chú: " + it.note,
+        ]
+          .filter(Boolean)
+          .join("")
+    )
+    .join("\n");
+
+  btn.disabled = true;
+  $("#smsg").textContent = "Đang gửi...";
+
+  try {
+    const r = await fetch("https://formspree.io/f/mzegajgb", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: "Wishlist mới từ bé iu 💚",
+        wishlist: text,
+      }),
     });
-    if(!r.ok) throw new Error();
-  $("#smsg").textContent=cfg.t.done;
-  launchFireworks(rect.left+rect.width/2,rect.top);
-  launchKisses(rect.left+rect.width/2,rect.top);
-  float(["🎁","💗","🎀","✨"]);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+
+    $("#smsg").textContent = cfg.t.done;
+    launchFireworks(rect.left + rect.width / 2, rect.top);
+    launchKisses(rect.left + rect.width / 2, rect.top);
+    float(["🎁", "💗", "🎀", "✨"]);
+  } catch (err) {
+    $("#smsg").textContent = "Gửi chưa được, thử lại nha 🥺";
+    console.warn("Formspree error:", err);
+  } finally {
+    btn.disabled = false;
+  }
 };
 
 $("#copy").onclick=()=>{
